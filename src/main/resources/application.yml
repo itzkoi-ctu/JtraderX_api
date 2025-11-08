@@ -1,0 +1,63 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+
+  application:
+    name: ${SPRING_APPLICATION_NAME}
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: true
+
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+stripe:
+  api:
+    key: ${STRIPE_API_KEY}
+
+razorpay:
+  api:
+    key: ${RAZORPAY_API_KEY}
+    secret: ${RAZORPAY_API_SECRET}
+
+api:
+  prefix: ${API_PREFIX}
+
+app:
+  useSecureCookie: ${APP_USE_SECURE_COOKIE}
+
+auth:
+  token:
+    accessExpirationInMils: ${AUTH_ACCESS_EXP}
+    refreshExpirationInMils: ${AUTH_REFRESH_EXP}
+    jwtSecret: ${AUTH_JWT_SECRET}
+
+GEMINI_API_KEY: ${GEMINI_API_KEY}
+COINGECKO_API_URL: ${COINGECKO_API_URL}
+
+cloudinary:
+  cloud_name: ${CLOUDINARY_CLOUD_NAME}
+  api_key: ${CLOUDINARY_API_KEY}
+  api_secret: ${CLOUDINARY_API_SECRET}
+
+server:
+  port: ${SERVER_PORT}
